@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - Mahendar Kumar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --dark: #1f2937;
+      --gray: #4b5563;
+      --light-gray: #f3f4f6;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background-color: #f0f2f5;
+      line-height: 1.4;
+      padding: 2rem 1rem;
+    }
+
+    /* Print control panel */
+    .control-panel {
+      max-width: 800px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #5b21b6;
+    }
+
+    .btn-secondary {
+      background-color: var(--gray);
+    }
+
+    .btn-secondary:hover {
+      background-color: #374151;
+    }
+
+    /* Resume Document container structured for A4 aspect ratio */
+    .resume-container {
+      background: white;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .title-area h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .title-area h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-top: 0.2rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-item a {
+      color: var(--gray);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .contact-item i {
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .section-title i {
+      font-size: 1.1rem;
+    }
+
+    section {
+      margin-bottom: 1.2rem;
+    }
+
+    .summary-text {
+      font-size: 0.88rem;
+      color: var(--gray);
+      text-align: justify;
+      line-height: 1.45;
+    }
+
+    .experience-item, .education-item {
+      margin-bottom: 0.8rem;
+    }
+
+    .experience-item:last-child, .education-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .item-subtitle {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .item-date {
+      font-size: 0.82rem;
+      color: var(--gray);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .item-bullets {
+      list-style-type: square;
+      padding-left: 1.1rem;
+      margin-top: 0.25rem;
+    }
+
+    .item-bullets li {
+      font-size: 0.84rem;
+      color: var(--gray);
+      margin-bottom: 0.15rem;
+      line-height: 1.4;
+    }
+
+    /* Skills Grid layout */
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .skill-cat {
+      background: var(--light-gray);
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .skill-cat h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    .skill-list {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.35;
+    }
+
+    /* Projects */
+    .project-item {
+      margin-bottom: 0.8rem;
+    }
+    
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-tech {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Certifications Grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+    
+    .cert-name {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .cert-issuer {
+      color: var(--gray);
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background-color: white;
+        padding: 0;
+      }
+
+      .control-panel {
+        display: none !important;
+      }
+
+      .resume-container {
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      /* Ensure exactly 1 page layout and prevent page break splits */
+      section, .experience-item, .project-item, .skills-categories {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="control-panel">
+    <div>
+      <a href="index.html" class="btn btn-secondary">
+        <i class="ri-arrow-left-line"></i> Back to Portfolio
+      </a>
+    </div>
+    <div>
+      <button onclick="window.print()" class="btn">
+        <i class="ri-printer-line"></i> Save / Print PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="resume-container">
+    <header>
+      <div class="header-main">
+        <div class="title-area">
+          <h1>Mahendar Kumar</h1>
+          <h2>Junior Software Developer</h2>
+        </div>
+      </div>
+      
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="ri-mail-line"></i>
+          <a href="mailto:webmahendarkumar@gmail.com">webmahendarkumar@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="ri-phone-line"></i>
+          <a href="tel:+916369609721">+91 6369609721</a>
+        </div>
+        <div class="contact-item">
+          <i class="ri-linkedin-box-fill"></i>
+          <a href="https://www.linkedin.com/in/mahendar-kumar/" target="_blank">linkedin.com/in/mahendar-kumar</a>
+        </div>
+        <div class="contact-item">
+          <i class="ri-global-line"></i>
+          <a href="https://mahendars-portfolio.com" target="_blank">mahendars-portfolio.com</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section>
+      <h3 class="section-title"><i class="ri-profile-line"></i> Professional Summary</h3>
+      <p class="summary-text">
+        Junior Software Developer with hands-on experience in full-stack web development, leveraging React.js, Node.js, .NET ASP.NET, and MySQL to build scalable, user-focused applications. Demonstrated expertise in Python automation, Selenium-driven data extraction, and RESTful API integration, complemented by strong skills in CI/CD, Docker, and Agile methodologies. Proven track record of enhancing system performance and user engagement through optimized code and collaborative teamwork. Committed to delivering clean, efficient solutions while continuously adopting modern technologies to drive impactful software development.
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <h3 class="section-title"><i class="ri-briefcase-line"></i> Work Experience</h3>
+      <div class="experience-item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">Junior Software Developer</span>
+            <span style="color: var(--gray); font-size: 0.85rem;"> | </span>
+            <span class="item-subtitle">BLUEPMS Software Solutions Pvt. Ltd.</span>
+          </div>
+          <span class="item-date">Nov 2025 — Present</span>
+        </div>
+        <ul class="item-bullets">
+          <li>Developed and enhanced core modules for the BLUEPMS hotel management system, implementing new features, troubleshooting issues, and improving system functionality across multiple business workflows.</li>
+          <li>Developed and integrated automated testing frameworks using Python, enhancing bug detection and reducing resolution time by 30%.</li>
+          <li>Designed and architected frontend and backend solutions across Bids Blue and Connects Blue, implementing Android applications, logistics dashboards, operational workflows, ad posting modules, real-time messaging, and a scalable RAG + voice-based interview pipeline that improved recruiter efficiency by 50% and handled high concurrent traffic.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <h3 class="section-title"><i class="ri-tools-line"></i> Technical Skills</h3>
+      <div class="skills-categories">
+        <div class="skill-cat">
+          <h4>Languages</h4>
+          <div class="skill-list">JavaScript (ES6+), TypeScript, Core Java, Python, C++, C#, Kotlin, SQL</div>
+        </div>
+        <div class="skill-cat">
+          <h4>Frontend & Frameworks</h4>
+          <div class="skill-list">React.js, Redux, Context API, TailwindCSS, Bootstrap, Fetch API, RESTful APIs, Component Lifecycle</div>
+        </div>
+        <div class="skill-cat">
+          <h4>Backend & Databases</h4>
+          <div class="skill-list">Node.js, .NET ASP.NET (ASPX), Hangfire, MySQL, Web3Forms</div>
+        </div>
+        <div class="skill-cat">
+          <h4>Automation & Scraping</h4>
+          <div class="skill-list">Selenium (Python), BeautifulSoup, Puppeteer, Cloudscrapper, NumPy</div>
+        </div>
+        <div class="skill-cat">
+          <h4>AI & Automation</h4>
+          <div class="skill-list">Prompt Engineering, LLMs, AI Workflow Automation, Whisper, OpenAI Codex, Ollama, Claude</div>
+        </div>
+        <div class="skill-cat">
+          <h4>Tools & Systems</h4>
+          <div class="skill-list">Git, GitHub, Docker, CI/CD, Agile, Cursor, Google Antigravity</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h3 class="section-title"><i class="ri-projector-line"></i> Projects</h3>
+      <div class="project-item">
+        <div class="item-header">
+          <span class="item-title">High-Performance Web Scraper for Large-Scale Data Extraction</span>
+          <span class="item-date">Python Scripting</span>
+        </div>
+        <div class="project-tech">Python, Selenium, BeautifulSoup, Puppeteer, RESTful API, Pandas, GitHub</div>
+        <ul class="item-bullets">
+          <li>Designed and developed a scalable web scraping system utilizing Python (Selenium, BeautifulSoup), Puppeteer, and API integrations to automate data processing for 10,000+ records.</li>
+          <li>Implemented advanced anti-bot bypass strategies, dynamic page handling, and Pandas-based data cleaning, reducing execution time by 30%.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="item-header">
+          <span class="item-title">Full-Stack E-Commerce Platform for Clothing Brand</span>
+          <span class="item-date">Web Application</span>
+        </div>
+        <div class="project-tech">React.js, Tailwind CSS, Bootstrap, Razorpay, RESTful APIs, MySQL</div>
+        <ul class="item-bullets">
+          <li>Developed a responsive e-commerce checkout flow integrated with Razorpay gateway, featuring category filtering, wishlist, and secure session management.</li>
+          <li>Designed and implemented RESTful backend APIs for product catalog and orders with an optimized MySQL database.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; page-break-inside: avoid;">
+      <section style="margin-bottom: 0;">
+        <h3 class="section-title"><i class="ri-book-open-line"></i> Education</h3>
+        <div class="education-item">
+          <div class="item-header" style="margin-bottom: 0.1rem;">
+            <div>
+              <span class="item-title">BCA (Computer Applications)</span><br>
+              <span class="item-subtitle" style="font-size: 0.8rem; font-weight: 500; color: var(--gray);">A.M. Jain College, Chennai</span>
+            </div>
+            <span class="item-date">2022 — Present</span>
+          </div>
+          <ul class="item-bullets" style="font-size: 0.8rem;">
+            <li>Built a project management system, boosting team productivity by 30%.</li>
+            <li>Led a Python & SQL data analysis project, improving research speed by 25%.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 0;">
+        <h3 class="section-title"><i class="ri-award-line"></i> Certifications</h3>
+        <div class="education-item">
+          <div style="margin-bottom: 0.4rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Oracle Web Development Training</div>
+            <div style="font-size: 0.78rem; color: var(--gray);">Oracle &bull; Jan 2026</div>
+          </div>
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Udemy Web Development</div>
+            <div style="font-size: 0.78rem; color: var(--gray);">Udemy &bull; Jan 2026</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    // Auto-trigger print dialogue if URL contains 'print=true'
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('print') === 'true') {
+        setTimeout(() => {
+          window.print();
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
