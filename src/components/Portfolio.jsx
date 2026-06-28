@@ -81,32 +81,34 @@ export default function Portfolio() {
             </div>
           </div>
           
-          {/* Project 3: BLUEPMS PMS Core Modules */}
-          <div className="portfolio__item">
-            <div className="portfolio__image">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/university.png" alt="BLUEPMS Core Modules" />
-            </div>
-            <div className="portfolio__content">
-              <span className="project__category">BLUEPMS Core</span>
-              <h3>PMS Core Modules & Automation</h3>
-              <p>Enhanced business logic workflows for the hotel property management platform. Wrote automated background worker tasks using Hangfire and created testing frameworks in Python to reduce resolution time by 30%.</p>
-              <div className="portfolio__tags">
-                <span>C#</span>
-                <span>.NET Core</span>
-                <span>Hangfire</span>
-                <span>MySQL</span>
-                <span>Python Testing</span>
-              </div>
-              <div className="portfolio__actions">
-                <span className="work__tag"><i className="ri-briefcase-line"></i> Production Software</span>
-              </div>
-            </div>
-          </div>
+
         </div>
 
         {/* Personal Projects Tab */}
         <div className={`portfolio__grid tab__content ${activeTab === 'personal' ? 'active' : ''}`}>
+          {/* Project 0: MiniShare */}
+          <div className="portfolio__item">
+            <div className="portfolio__image">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/minishare.png" alt="MiniShare" />
+            </div>
+            <div className="portfolio__content">
+              <span className="project__category">Personal Project</span>
+              <h3>MiniShare - Decentralized File Engine</h3>
+              <p>A production-grade P2P file-sharing engine. Implemented zero-RAM streaming using the File System Access API and custom active backpressure flow control to transfer 10GB+ files without crashing.</p>
+              <div className="portfolio__tags">
+                <span>WebRTC</span>
+                <span>Node.js</span>
+                <span>React.js</span>
+                <span>Networking</span>
+              </div>
+              <div className="portfolio__actions" style={{display: "flex", gap: "10px"}}>
+                <a href="https://github.com/mahendarkumar397/MiniShare" target="_blank" rel="noopener noreferrer" className="view__project"><i className="ri-github-fill"></i> View Code</a>
+                <a href="https://mini-share.vercel.app/" target="_blank" rel="noopener noreferrer" className="view__project">Live App</a>
+              </div>
+            </div>
+          </div>
+
           {/* Project 1: High-Performance Web Scraper */}
           <div className="portfolio__item">
             <div className="portfolio__image">
