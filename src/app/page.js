@@ -10,7 +10,12 @@ import SplashCursor from '@/components/SplashCursor';
 export default function Home() {
   return (
     <>
-      <SplashCursor />
+      <SplashCursor 
+        SPLAT_RADIUS={0.4} 
+        SPLAT_FORCE={8000} 
+        DENSITY_DISSIPATION={2.5} 
+        VELOCITY_DISSIPATION={1.5} 
+      />
       <Navbar />
       <main>
         <Hero />
