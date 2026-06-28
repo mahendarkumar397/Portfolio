@@ -685,10 +685,10 @@ function SplashCursor({
       updateColors(dt);
       
       if (Date.now() - lastMouseTime > 2000) {
-        let time = (Date.now() / 1000) * 0.5; // Slow ambient drift
+        let time = (Date.now() / 1000) * 3.0; // Fast wandering speed
         let pointer = pointers[0];
         let posX = canvas.width / 2 + Math.sin(time) * (canvas.width * 0.45); 
-        let posY = canvas.height / 2 + Math.cos(time * 0.8) * (canvas.height * 0.45);
+        let posY = canvas.height / 2 + Math.cos(time * 0.7) * (canvas.height * 0.45);
         
         if (!pointer.down) {
           updatePointerDownData(pointer, -1, posX, posY);
