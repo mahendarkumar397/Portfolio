@@ -11,10 +11,10 @@ export default function Home() {
   return (
     <>
       <SplashCursor 
-        SPLAT_RADIUS={0.4} 
-        SPLAT_FORCE={8000} 
-        DENSITY_DISSIPATION={2.5} 
-        VELOCITY_DISSIPATION={1.5} 
+        SPLAT_RADIUS={1.0} 
+        SPLAT_FORCE={4000} 
+        DENSITY_DISSIPATION={1.0} 
+        VELOCITY_DISSIPATION={0.5} 
       />
       <Navbar />
       <main>
